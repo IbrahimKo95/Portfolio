@@ -7,6 +7,7 @@ export const isLocale = (v: string): v is Locale => (LOCALES as readonly string[
 
 type L = Record<Locale, string>;
 
+export const SITE_URL = "https://ibrahimko.fr";
 export const EMAIL = "Ibrahkonate95@gmail.com";
 export const GITHUB = "https://github.com/IbrahimKo95";
 export const LINKEDIN = "https://www.linkedin.com/in/ibrahimko95/";
@@ -101,7 +102,10 @@ export const PROJECTS: Project[] = [
       { src: "/projets/trame-1.jpg", alt: { fr: "Un schéma de boutique dans Trame", en: "A shop schema in Trame" } },
       { src: "/projets/trame-2.jpg", alt: { fr: "Export du schéma en SQL", en: "Exporting the schema to SQL" } },
     ],
-    links: [{ label: { fr: "Voir sur GitHub", en: "View on GitHub" }, href: `${GITHUB}/Trame`, main: true }],
+    links: [
+      { label: { fr: "Ouvrir l'app", en: "Open the app" }, href: "https://trame.ibrahimko.fr", main: true },
+      { label: { fr: "Voir sur GitHub", en: "View on GitHub" }, href: `${GITHUB}/Trame` },
+    ],
     keywords: "react typescript sql database base de données prisma laravel doctrine schéma schema ia ai",
   },
   {
@@ -123,7 +127,10 @@ export const PROJECTS: Project[] = [
       { src: "/projets/motif-1.jpg", alt: { fr: "Les kits de départ de Motif", en: "Motif starter kits" } },
       { src: "/projets/motif-2.jpg", alt: { fr: "L'éditeur de palette", en: "The palette editor" } },
     ],
-    links: [{ label: { fr: "Voir sur GitHub", en: "View on GitHub" }, href: `${GITHUB}/Motif`, main: true }],
+    links: [
+      { label: { fr: "Ouvrir l'app", en: "Open the app" }, href: "https://motif.ibrahimko.fr", main: true },
+      { label: { fr: "Voir sur GitHub", en: "View on GitHub" }, href: `${GITHUB}/Motif` },
+    ],
     keywords: "react typescript design direction artistique art direction couleurs colors typo claude",
   },
 ];
@@ -137,7 +144,8 @@ export type Step = {
   label: string;
   role: L;
   place: L;
-  desc: L;
+  points: Record<Locale, string[]>;
+  tech: string;
 };
 
 export const PATH: Step[] = [
@@ -145,43 +153,71 @@ export const PATH: Step[] = [
     id: "bts", lane: 0, from: "2022-09", to: "2024-06", label: "BTS SIO SLAM",
     role: { fr: "BTS SIO option SLAM, obtenu", en: "BTS SIO, software development track (graduated)" },
     place: { fr: "Lycée Robert Schuman", en: "Lycée Robert Schuman" },
-    desc: { fr: "Développement d'applications.", en: "Application development." },
+    points: {
+      fr: ["Spécialisation back-end\u00a0: architecture et logique applicative", "Projet SafePlace\u00a0: une plateforme qui relie hôpitaux et étudiants autour d'offres d'emploi et d'événements", "Base MySQL, développement complet et mise en production sur un serveur Apache sous Linux"],
+      en: ["Back-end specialization: application architecture and logic", "SafePlace project: a platform connecting hospitals and students through job offers and events", "MySQL database, full development and deployment on an Apache server running Linux"],
+    },
+    tech: "PHP, Laravel, Java, MySQL, Git",
   },
   {
     id: "esgi", lane: 0, from: "2024-09", to: null, label: "ESGI",
     role: { fr: "Ingénierie du web, 5ᵉ année", en: "Web engineering, fifth year" },
     place: { fr: "Paris", en: "Paris" },
-    desc: { fr: "Bachelor Ingénierie du web, développement web, poursuivi jusqu'en 5ᵉ année.", en: "Bachelor's in web engineering and web development, now in fifth year." },
+    points: {
+      fr: ["Bachelor Ingénierie du web, poursuivi jusqu'en 5ᵉ année", "En alternance chez Si4you depuis janvier 2025"],
+      en: ["Bachelor's in web engineering, continued to fifth year", "Work-study at Si4you since January 2025"],
+    },
+    tech: "Docker, PHP, JavaScript, SQLite, SEO",
   },
   {
     id: "computacenter", lane: 1, from: "2021-01", to: "2021-02", label: "Computacenter",
     role: { fr: "Technicien support, stage", en: "Support technician, internship" },
     place: { fr: "Roissy-en-France", en: "Roissy-en-France" },
-    desc: { fr: "Support technique et gestion d'inventaire.", en: "Technical support and inventory management." },
+    points: {
+      fr: ["Support technique aux utilisateurs", "Gestion de l'inventaire du matériel"],
+      en: ["Technical support for users", "Hardware inventory management"],
+    },
+    tech: "Support technique, inventaire",
   },
   {
     id: "cgt", lane: 1, from: "2022-01", to: "2022-02", label: "CGT de Pantin",
     role: { fr: "Développeur front-end, stage", en: "Front-end developer, internship" },
     place: { fr: "Pantin", en: "Pantin" },
-    desc: { fr: "Maquette du site sur Figma, puis développement du front.", en: "Designed the site in Figma, then built the front end." },
+    points: {
+      fr: ["Maquette du site sur Figma", "Développement de la partie front-end du site"],
+      en: ["Designed the website in Figma", "Built the website's front end"],
+    },
+    tech: "Figma, HTML, CSS",
   },
   {
     id: "ocean", lane: 1, from: "2023-04", to: "2023-06", label: "Ocean Export",
     role: { fr: "Développeur full stack, stage", en: "Full stack developer, internship" },
     place: { fr: "À distance", en: "Remote" },
-    desc: { fr: "Conception et développement d'un site de points de fidélité pour les clients de restaurants, en Laravel.", en: "Designed and built a loyalty points site for restaurant customers, with Laravel." },
+    points: {
+      fr: ["Site de gestion de points de fidélité pour les clients de restaurants, en Laravel", "Site de gestion d'envois de colis par bateau, avec calcul des coûts et générateur de factures interactif", "Analyse des besoins avec l'équipe et propositions de solutions techniques"],
+      en: ["Loyalty points management site for restaurant customers, built with Laravel", "Sea freight parcel management site, with cost calculation and an interactive invoice generator", "Analyzed needs with the team and proposed technical solutions"],
+    },
+    tech: "Laravel, PHP, MySQL, HTML, CSS, Git",
   },
   {
     id: "lasalle", lane: 1, from: "2024-01", to: "2024-09", label: "Saint Joseph La Salle",
     role: { fr: "Technicien informatique, alternance", en: "IT technician, work-study" },
     place: { fr: "Pantin", en: "Pantin" },
-    desc: { fr: "Gestion d'un parc de 1 000 tablettes et installation de postes informatiques.", en: "Managed a fleet of 1,000 tablets and set up workstations." },
+    points: {
+      fr: ["Gestion d'un parc de 1\u00a0000 tablettes", "Installation et configuration de postes informatiques", "Support technique aux équipes"],
+      en: ["Managed a fleet of 1,000 tablets", "Installed and configured workstations", "Technical support for staff"],
+    },
+    tech: "Support technique, gestion d'inventaire",
   },
   {
     id: "si4you", lane: 1, from: "2025-01", to: null, label: "Si4you",
     role: { fr: "Développeur full stack, alternance", en: "Full stack developer, work-study" },
     place: { fr: "Villepinte", en: "Villepinte" },
-    desc: { fr: "Développement full stack sur cofy, le framework PHP maison.", en: "Full stack development on cofy, the in-house PHP framework." },
+    points: {
+      fr: ["Développement d'applications web pour plusieurs clients", "Back-end et interfaces sur cofy, le framework PHP maison", "Maintenance et évolution des applications existantes"],
+      en: ["Building web applications for several clients", "Back end and interfaces on cofy, the in-house PHP framework", "Maintaining and evolving existing applications"],
+    },
+    tech: "PHP, cofy",
   },
 ];
 export const PATH_START = 2021;
@@ -216,11 +252,12 @@ export const UI = {
     pathLabel: (a: number) => `Frise du parcours, de ${a} à aujourd'hui`,
     lanes: ["Formation", "Expérience"],
     today: "aujourd'hui",
+    techLabel: "Technos",
     since: (d: string) => `Depuis ${d}`,
     keys: { browse: "parcourir", open: "ouvrir", search: "rechercher", enter: "Entrée", esc: "Échap" },
     about: {
       intro: "Développeur full stack en alternance chez Si4you, en 5ᵉ année à l'ESGI.",
-      introMore: "Je construis surtout les outils dont j'ai besoin : un enregistreur de clips pour mes parties, un suivi de musculation, un éditeur de schémas de bases de données, un outil de direction artistique. Et je les mène jusqu'au bout, de la base de données à l'interface.",
+      introMore: "En dehors du travail, je code mes propres outils et je les héberge moi-même.",
       interestsTitle: "En dehors du code",
       interests: ["Anime et manga", "Cinéma et séries", "Jeux vidéo", "Self-hosting"],
       nowTitle: "En ce moment",
@@ -259,11 +296,12 @@ export const UI = {
     pathLabel: (a: number) => `Background timeline, from ${a} to today`,
     lanes: ["Education", "Experience"],
     today: "today",
+    techLabel: "Tech",
     since: (d: string) => `Since ${d}`,
     keys: { browse: "browse", open: "open", search: "search", enter: "Enter", esc: "Esc" },
     about: {
-      intro: "Full stack developer, on a work-study contract at Si4you and in my fifth year at ESGI.",
-      introMore: "I mostly build the tools I need myself: a clip recorder for my games, a workout tracker, a database schema editor, an art direction tool. And I take them all the way, from the database to the interface.",
+      intro: "Full stack developer on a work-study contract at Si4you, in my fifth year at ESGI.",
+      introMore: "Outside of work, I build my own tools and host them myself.",
       interestsTitle: "Outside of code",
       interests: ["Anime & manga", "Film & TV series", "Video games", "Self-hosting"],
       nowTitle: "Right now",

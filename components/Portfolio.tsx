@@ -53,7 +53,7 @@ export default function Portfolio({ lang }: { lang: Locale }) {
   const pathHit = useMemo(() => {
     const q = norm(query.trim());
     if (!q) return null;
-    return PATH.find((s) => norm([s.label, s.role[lang], s.place[lang], s.desc[lang]].join(" ")).includes(q)) ?? null;
+    return PATH.find((s) => norm([s.label, s.role[lang], s.place[lang], s.points[lang].join(" "), s.tech].join(" ")).includes(q)) ?? null;
   }, [query, lang]);
   const current = results[Math.min(sel, results.length - 1)] ?? null;
 
@@ -90,7 +90,7 @@ export default function Portfolio({ lang }: { lang: Locale }) {
     const b = tabRefs.current[tab], pill = pillRef.current;
     if (!b || !pill) return;
     pill.style.width = `${b.offsetWidth}px`;
-    pill.style.transform = `translateX(${b.offsetLeft - 4}px)`;
+    pill.style.transform = `translateX(${b.offsetLeft}px)`;
   }, [tab]);
   useIso(() => { placePill(); }, [placePill, lang]);
   useEffect(() => {
@@ -177,12 +177,10 @@ export default function Portfolio({ lang }: { lang: Locale }) {
     }
 
     // Lancement : le nom sort du flou, puis rejoint sa place pendant que le verre se forme autour de lui.
-    // Une seule fois par session de navigation, sautable, coupé si l'utilisateur préfère moins d'animations.
-    const seen = sessionStorage.getItem("ik-intro") === "1";
+    // À chaque ouverture, sautable d'un clic ou d'une touche, coupé si l'utilisateur préfère moins d'animations.
     const pending = () => document.documentElement.classList.remove("intro-pending");
-    if (reduce || seen) pending();
-    if (!reduce && !seen) {
-      sessionStorage.setItem("ik-intro", "1");
+    if (reduce) pending();
+    if (!reduce) {
       const intro = introRef.current!, nm = introNameRef.current!, sub = introSubRef.current!, h1 = nameRef.current!;
       intro.hidden = false;
       root.classList.add("launching", "dawn");
@@ -375,9 +373,13 @@ export default function Portfolio({ lang }: { lang: Locale }) {
               <div>
                 <h2>{step.label}</h2>
                 <p className="kind">{step.role[lang]}</p>
-                <p>{step.desc[lang]}</p>
+                <ul className="points">{step.points[lang].map((x) => <li key={x}>{x}</li>)}</ul>
               </div>
-              <p className="when">{period(step)}<span>{step.place[lang]}</span></p>
+              <div className="when">
+                <p>{period(step)}</p>
+                <p className="place">{step.place[lang]}</p>
+                <p className="tech"><span>{t.techLabel}</span>{step.tech}</p>
+              </div>
             </div>
           </section>
 
