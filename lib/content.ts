@@ -190,7 +190,7 @@ export const PATH_END = 2026;
 // ---------- textes de l'interface ----------
 export const UI = {
   fr: {
-    title: "Ibrahim Konaté, développeur full stack",
+    title: "Ibrahim Konaté · Full-stack dev",
     description: "Portfolio d'Ibrahim Konaté, développeur full stack : Kairos, Spot, Trame, Motif.",
     role: "Développeur full stack, ouvert aux offres",
     copyEmail: "Copier l'e-mail",
@@ -233,7 +233,7 @@ export const UI = {
     },
   },
   en: {
-    title: "Ibrahim Konaté, full stack developer",
+    title: "Ibrahim Konaté · Full-stack dev",
     description: "Portfolio of Ibrahim Konaté, full stack developer: Kairos, Spot, Trame, Motif.",
     role: "Full stack developer, open to opportunities",
     copyEmail: "Copy email",
